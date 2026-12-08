@@ -3,10 +3,9 @@ package dev.fweigel.ui;
 import dev.fweigel.AxolotlColor;
 import dev.fweigel.AxolotlUtilsConfig;
 import dev.fweigel.BreedingTracker;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,7 +25,7 @@ public final class BreedingOverlayRenderer {
     private BreedingOverlayRenderer() {
     }
 
-    public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor graphics) {
         if (!AxolotlUtilsConfig.isBreedingTrackerEnabled()) {
             return;
         }
@@ -45,7 +44,7 @@ public final class BreedingOverlayRenderer {
         int toastY = 0;
 
         // Render toast background
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TOAST_BACKGROUND,
+        graphics.blitSprite(GuiPipeline.TEXTURED, TOAST_BACKGROUND,
                 toastX, toastY, TOAST_WIDTH, TOAST_HEIGHT);
 
         // Render icon at the item slot position (8,8), scaled to 16x16
@@ -68,7 +67,7 @@ public final class BreedingOverlayRenderer {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(iconScreenX, iconScreenY);
                 graphics.pose().scale(scale, scale);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, color.getAnimatedTexture(),
+                graphics.blit(GuiPipeline.TEXTURED, color.getAnimatedTexture(),
                         0, 0, 0, currentFrame * frameSize,
                         frameSize, frameSize, frameSize, sheetHeight);
                 graphics.pose().popMatrix();
@@ -79,7 +78,7 @@ public final class BreedingOverlayRenderer {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(iconScreenX, iconScreenY);
                 graphics.pose().scale(scale, scale);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, color.getStaticTexture(),
+                graphics.blit(GuiPipeline.TEXTURED, color.getStaticTexture(),
                         0, 0, 0, 0,
                         texSize, texSize, texSize, texSize);
                 graphics.pose().popMatrix();

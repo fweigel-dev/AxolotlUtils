@@ -4,7 +4,7 @@ import dev.fweigel.AxolotlUtils;
 import dev.fweigel.AxolotlUtilsConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.animal.axolotl.Axolotl;
@@ -51,6 +51,6 @@ public class AxolotlBucketOverlayMixin {
         }
 
         GuiGraphicsExtractor self = (GuiGraphicsExtractor) (Object) this;
-        self.blit(RenderPipelines.GUI_TEXTURED, overlay, x, y, 0, 0, 16, 16, 16, 16);
+        self.blit(GuiPipeline.TEXTURED, overlay, x, y, 0, 0, 16, 16, 16, 16);
     }
 }
